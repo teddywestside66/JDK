@@ -1,0 +1,11 @@
+.git
+.env
+.venv
+.bootstrap
+.python
+__pycache__
+*.sqlite3
+.coverage
+htmlcov
+.ruff_cache
+staticfiles

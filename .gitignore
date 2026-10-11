@@ -1,0 +1,36 @@
+.env
+.venv/
+.bootstrap/
+.python/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.coverage
+htmlcov/
+.ruff_cache/
+staticfiles/
+*.log
+.DS_Store
+
+# Credenciales
+.env
+.env.*
+!.env.example
+
+# Entorno virtual
+.venv/
+
+# Archivos de Python
+__pycache__/
+*.py[cod]
+
+# Archivos generados
+staticfiles/
+db.sqlite3
+
+# Copias de seguridad
+*.save
+*.bak
+
+# Documentacion local de conexiones
+supabase/CONEXION.md

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}{% if is_registration %}Crear cuenta{% else %}Bienvenido{% endif %} · Rumbo{% endblock %}
+{% block page %}auth{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <aside class="auth-story">
+    <a class="brand brand-light" href="{% url 'web:login' %}" aria-label="Rumbo, inicio"><span class="brand-mark">r<span>↗</span></span>rumbo<span class="brand-dot">.</span></a>
+    <div class="story-copy"><span class="eyebrow light">TU HISTORIA SIGUE CRECIENDO</span><h1>Cada paso cuenta.<br>También el tuyo.</h1><p>Un espacio para reconocer lo que has logrado, guardar lo que aprendes y dar forma a lo que viene.</p></div>
+    <div class="journey-art" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit orbit-three"></span><svg viewBox="0 0 500 260"><path d="M0 240C100 240 80 120 190 155S300 270 330 100 450 80 500 10" fill="none" stroke="#d2dba7" stroke-width="3" stroke-dasharray="6 9"/><circle cx="190" cy="155" r="8" fill="#e4b494"/><circle cx="330" cy="100" r="8" fill="#d2dba7"/><path d="m478 12 21-3-3 21" fill="none" stroke="#d2dba7" stroke-width="3"/></svg><div class="art-note"><svg class="icon"><use href="#i-star"/></svg><span>Pequeños pasos.<br><strong>Grandes historias.</strong></span></div></div>
+    <div class="story-footer"><span>HECHO PARA TU PRÓXIMO CAPÍTULO</span><span>✳</span></div>
+  </aside>
+  <main class="auth-main" id="main">
+    <span class="auth-top-note">Tu espacio. Tu ritmo. Tu rumbo.</span>
+    <div class="auth-card">
+      <div class="section-icon"><svg class="icon"><use href="{% if is_registration %}#i-leaf{% else %}#i-book{% endif %}"/></svg></div>
+      <span class="eyebrow">{% if is_registration %}EMPIEZA TU HISTORIA{% else %}QUÉ BUENO TENERTE AQUÍ{% endif %}</span>
+      <h2>{% if is_registration %}Un nuevo comienzo.{% else %}Continúa tu camino.{% endif %}</h2>
+      <p class="muted">{% if is_registration %}Crea tu bitácora personal. El primer paso ya lo diste.{% else %}Entra a tu bitácora y dale espacio a lo que importa.{% endif %}</p>
+      <form id="auth-form" data-mode="{% if is_registration %}register{% else %}login{% endif %}">
+        {% csrf_token %}
+        <div class="form-error" id="auth-error" role="alert" hidden></div>
+        {% if is_registration %}<label for="first_name">¿Cómo te llamas?</label><input id="first_name" name="first_name" autocomplete="given-name" placeholder="Tu nombre" maxlength="150" required>{% endif %}
+        <label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" maxlength="254" required>
+        <label for="password">Contraseña</label><div class="password-field"><input id="password" name="password" type="password" autocomplete="{% if is_registration %}new-password{% else %}current-password{% endif %}" {% if is_registration %}minlength="12"{% endif %} maxlength="128" required aria-describedby="password-help"><button type="button" class="password-toggle" data-password="password" aria-pressed="false">Mostrar</button></div>
+        <p class="field-help" id="password-help">{% if is_registration %}Al menos 12 caracteres. Evita datos personales y contraseñas comunes.{% else %}Usa la contraseña de tu cuenta de Rumbo.{% endif %}</p>
+        <button class="button primary full" type="submit">{% if is_registration %}Crear mi bitácora{% else %}Entrar a mi espacio{% endif %}<svg class="icon"><use href="#i-arrow"/></svg></button>
+      </form>
+      <p class="auth-switch">{% if is_registration %}¿Ya tienes cuenta? <a href="{% url 'web:login' %}">Inicia sesión</a>{% else %}¿Es tu primera vez? <a href="{% url 'web:register' %}">Crea tu cuenta</a>{% endif %}</p>
+      <div class="privacy-note"><svg class="icon"><use href="#i-lock"/></svg>Tu bitácora es personal. Solo tú puedes acceder a ella.</div>
+    </div>
+    <footer class="auth-footer">Un lugar para mirar atrás y seguir adelante.</footer>
+  </main>
+</div>
+{% endblock %}
